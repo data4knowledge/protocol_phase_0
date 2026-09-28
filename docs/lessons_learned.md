@@ -20,6 +20,50 @@ Decisions and knowledge we don't want to lose. Append on new decisions/facts; re
   traced. The vocabulary is copied into `docs/report_source.yaml` and `scripts/build_report.py`
   rejects a name that is not in it.
 
+- **The EMP screenshots are more than one study, and the main one is not posted (2026-09-28).**
+  In `sources/EMP Study.docx`, images 1, 4, 5 and 6 — the urine bins, the `Xᵇ`/`Xᶜ` vital-sign
+  cells, the ± 1.5 h / triplicate / "until resolution" footnotes — sit under the urine note,
+  before the "Example 2: J2A-MC-GZGM" heading. They show a subcutaneous single-ascending-dose
+  study (cGMP, aldosterone/PRA, NT-proBNP). Images 2 and 3 are GZGM; image 7 is a further
+  unidentified study. Dave: the unnamed ones are recent Lilly studies **not on
+  ClinicalTrials.gov**. Issues 1 and 4 had been attributed to NCT05469126 on that evidence —
+  wrong protocol. **Search made:** the whole corpus, plus every Lilly Phase 1 healthy-volunteer
+  protocol posted on CT.gov and not already in the corpus (86), text-searched for the bins, the
+  window, the PK-matched triplicate and the conditional repeat. **Onboarded as posted
+  equivalents:** NCT04014361 (urine in 12 h intervals across Day 1/Day 2 with a ±30 min end
+  window; ABPM started ~2 h pre-dose; interleaved cohorts with a safety-review gate) and
+  NCT02759107 (vitals/ECG timed relative to PK draws; predose ECG triplicates every 15 min for
+  1 h). No posted equivalent found for the ± 1.5 h window or a scheduled daily-until-resolution
+  repeat. GZGM's own PDF (p13, no text layer) carries the ordering note.
+  **Lesson:** tie each screenshot to a protocol before quoting it.
+
+- **Issues re-read and restructured (Dave, 2026-09-28).** Seven issues, each with a proposed
+  modelling reading, none yet named against the atlas: (1) timing notes become a **profile** — a
+  secondary timeline launched from an activity, parallel to the main one; (2) the same as 1;
+  (3) "P" must be specified exactly as a timing before the dose; (4) ordering is **logic within a
+  timeline** — one visit becomes several timepoints that order the activities; (5) a **parallel
+  profile**, the issue being synchronisation with the main timeline; (6) needs thinking, goes to
+  the SoA Patterns document; (7, split from 4) footnote window = precise timing like 4,
+  triplicate = a mini profile per main-timeline timepoint, "daily until resolution" = a
+  **parallel timeline with a condition**, the same pattern as a daily diary from consent to
+  study end.
+
+- **Vanilla vs improved handcrafted USDM (Dave, 2026-09-28).** In
+  `protocol_corpus/protocols/NCT06085482/handcrafted/`, `NCT06085482.json` is the **vanilla**
+  copy — one main timeline, every footnote carried as a condition — and `NCT06085482_I.json` is
+  **"this is a better way"**: a `DOSE MONITOR` activity on Day 1 launches a *Dose and Monitor*
+  timeline (entry: Scheduled) of 26 timepoints, PREDOSE (5 min Before the dose) to 192H, with
+  the 2–15 min samples timed from the 6 h IV dose, and each timepoint carrying its main-timeline
+  encounter. `_I` still carries the timing conditions as text, and does not yet resolve the
+  ordering note (COND 8). The 5-minute predose is the modeller's choice; the protocol says only
+  "P = predose (oral)".
+
+- **What "predose" means is usually unstated (2026-09-28).** 93 of 506 corpus protocols state a
+  predose limit in text; commonest "within 1 hour" (18), "within 30 minutes" (15), "within 2
+  hours" (12). It can differ by activity inside one protocol (NCT04747470: labs within 72 h).
+  NCT02759107 adds "at a time matched to predose" — a clock time borrowed from Day 1, not an
+  offset from a dose.
+
 - **Scope NARROWED (Dave, 2026-09-21) — three protocols removed from the target set.**
   **NCT02901925** (no SoA at all, reviewer-confirmed 0 timelines), **NCT03861000** (visits only,
   no grid) and **NCT04057807** (narrative plus visits) are out of the analysis. All three fail the
@@ -33,7 +77,7 @@ Decisions and knowledge we don't want to lose. Append on new decisions/facts; re
   report wants to say anything about narrative-only protocols it must say where the evidence came
   from.
 
-- **Scope EXPANDED (Dave, 2026-09-21) — SAD and MAD are IN.** Single and Multiple Ascending Dose studies join the existing early-phase / experimental-medicine definition. **This reverses a recorded exclusion** — "conventional Phase 1 SAD/MAD" was listed under *Exclude* in this file, and NCT04805983 was rejected in `project_protocols.md` for being "SAD-like". Both reversed; the old lines are annotated in place, not deleted. **Why it is worth it:** not more evidence for the existing five issues, but a sixth structure they do not exercise — the **cohort / dose-level axis** (one printed SoA instantiated per ascending cohort), **sentinel dosing** (a within-cohort split with its own offset), **escalation decision gates** (cohort *n+1* conditional on the safety review of cohort *n*), and **MAD repeat-dosing days** (intensive PK on first and last dosing day, middle days collapsed into a spanning cell). Written up as issue 6 in `phase0_definition_and_terms.md`. **The USDM verdict on issue 6 is OPEN — not traced, do not assert it.** **Oncology dose escalation stays out** (escalates in patients against response, cycle-based — a Phase 2/3 shape). **Evidence needed no new search:** twelve in-scope ascending-dose protocols were already onboarded in `protocol_corpus`; four carry a reviewer-confirmed timeline count. **Folded into the chosen list on 2026-09-21 (Dave)**, taking it to 36. **Known weakness: ten of the twelve are Eli Lilly**, on top of an already Lilly-heavy chosen list — the set needs non-Lilly SAD/MAD before any issue-6 finding is publishable, or it reads as one sponsor's house style.
+- **Scope EXPANDED (Dave, 2026-09-21) — SAD and MAD are IN.** Single and Multiple Ascending Dose studies join the existing early-phase / experimental-medicine definition. **This reverses a recorded exclusion** — "conventional Phase 1 SAD/MAD" was listed under *Exclude* in this file, and NCT04805983 was rejected in `project_protocols.md` for being "SAD-like". Both reversed; the old lines are annotated in place, not deleted. **Why it is worth it:** not more evidence for the existing five issues, but a sixth structure they do not exercise — the **cohort / dose-level axis** (one printed SoA instantiated per ascending cohort), **sentinel dosing** (a within-cohort split with its own offset), **escalation decision gates** (cohort *n+1* conditional on the safety review of cohort *n*), and **MAD repeat-dosing days** (intensive PK on first and last dosing day, middle days collapsed into a spanning cell). Written up as issue 6 in `phase0_definition_and_terms.md`. **The USDM verdict on issue 6 is OPEN — not traced, do not assert it.** **Oncology dose escalation stays out** (escalates in patients against response, cycle-based — a Phase 2/3 shape). **Evidence needed no new search:** twelve in-scope ascending-dose protocols were already onboarded in `protocol_corpus`; four carry a reviewer-confirmed timeline count. **Folded into the chosen list on 2026-09-21 (Dave)**, taking it to 36. **Known weakness: ten of the twelve are Eli Lilly**, on top of an already Lilly-heavy chosen list — the set needs non-Lilly SAD/MAD before any issue-6 finding is publishable, or it reads as one sponsor's house style. *(Reversed, Dave, 2026-09-28: not an issue. Not raised again.)*
 - **Scope REFRAMED (Dave, 2026-07-02) — still the same project, was loosely specified.** The real deliverable is the **USDM delta for concrete SoA-representation patterns**, evidenced by four Lilly/Loxo Phase-1 clin-pharm protocols — NCT05469126, NCT05176314, NCT06085482, NCT05444556 — plus a scoping document (`sources/EMP Study.docx`). *(`sources/protocols.docx` named those four and is no longer in `sources/`; ids inlined 2026-09-21 so the reference stops dangling.)*. The five patterns: (1) interval activities crossing day boundaries (8h urine bins), (2) dose-relative extended-hour timing (24–240h), (3) predose "P" per-cell marker, (4) footnote-encoded semantics (windows, repeats, conditionals, ordering), (5) parallel timeline starting pre-dose. **This reopens the earlier "no USDM delta" conclusion** — that was reached on too narrow a framing (challenge-anchor + narrative round-trip only). The single-day-archetype boundary is NO LONGER the frame; do not exclude these four for being conventional clin-pharm DDI/PK.
 - **Project purpose (original, locked 2026-06-25 — superseded by the 2026-07-02 reframe above):** characterise one under-represented trial type — single-day "experimental medicine" / Phase 0 studies — and find the specific issues their SoAs raise for USDM, vs the existing 12-pattern atlas. The general SoA→USDM mapping is already done elsewhere; this project only finds the **Phase-0 delta**.
 - **Two layers, kept separate:** `protocol_corpus` is general purpose — any study with a posted protocol PDF, **sourced only from ClinicalTrials.gov**, no Phase 0 filter. This project (`protocol_phase_0`) pulls a Phase 0 subset by our definition.

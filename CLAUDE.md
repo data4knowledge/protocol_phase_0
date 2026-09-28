@@ -15,8 +15,8 @@ Project state is kept in these committed files **under `docs/`** so it travels w
 - **`docs/aims.md`** — where the project is going: the destination, what is in and out of scope, what counts as done, the standing boundaries. **Rate of change: yearly. Nothing dated belongs in it.** Change it only when the destination changes.
 - **`docs/next_steps.md`** — the current plan. The single source of truth for "what now". **Rewritten whole, never appended to** — stacking plans is what made it unreadable by 2026-07.
 - **`docs/lessons_learned.md`** — decisions and knowledge we don't want to lose. Append when a decision is made or a fact is established; annotate a reversed decision in place rather than deleting it. Only remove an entry if it turns out wrong.
-- **`docs/phase0_definition_and_terms.md`** — what these studies are, the terminology, and the six SoA representation issues the project exists to answer. Background plus the issue inventory; changes when an issue is added, killed or promoted.
-- **`docs/chosen_set.txt`** — the 36 chosen NCT ids, one per line, for
+- **`docs/phase0_definition_and_terms.md`** — what these studies are, the terminology, and the seven SoA representation issues the project exists to answer. Background plus the issue inventory; changes when an issue is added, killed or promoted.
+- **`docs/chosen_set.txt`** — the 38 chosen NCT ids, one per line, for
   `protocol_corpus/scripts/corpus.py --ids-from`. A convenience copy;
   `docs/project_protocols.md` is the source of truth and this file is regenerated from it.
 - **`docs/project_protocols.md`** — the project corpus: the definitive list of protocols used for the analysis — chosen, candidates, rejected. Changes rarely. Add any new protocol here when it's brought into the project.
@@ -85,13 +85,19 @@ protocol count said 26 while the list said 27, the same footnote was quoted two 
 files, and issues were marked "traced" citing no rule id.
 
 - `trace.status: traced` with no `trace.refs` **fails the build**. The aims file defines traced
-  as the class or rule id quoted; a verdict without one is an assertion.
+  as named against the SoA pattern atlas — the pattern, and the USDM mechanism (A–K) it gives;
+  a verdict without one is an assertion.
 - Evidence marked `verified: false` prints an **Unverified** callout in the report itself. A
   provenance warning buried in an internal document warns nobody.
 - An issue naming no atlas pattern or footnote category counts as not placed and prints as an open gap.
 - Citing a protocol that is not in the chosen set fails the build.
-- Every count — protocol total, unmapped, untraced, sponsor concentration — is computed, never
+- Every count — protocol total, unmapped, untraced — is computed, never
   typed.
+- **Figures** are PNG/JPEG crops in `docs/report/figures/`, attached to evidence entries (or
+  `part3_figures`) in `report_source.yaml` as `{file, source, caption}`. The build embeds each as
+  a data URI so the HTML stays self-contained — which also makes the generated markdown large.
+  A missing figure file fails the build. Crops of posted protocols give the PDF page; screenshots
+  of unposted studies say so in `source`.
 
 There is no PDF. One existed as a Cmd-P print of the HTML and Dave deleted it on 2026-09-21. If
 one is made again it will not update with the build — reprint it, or it goes stale silently.

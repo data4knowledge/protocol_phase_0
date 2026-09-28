@@ -40,8 +40,8 @@ WHAT IT ENFORCES (from docs/aims.md, "What counts as done")
     - An issue naming no atlas pattern or footnote category counts as not placed,
       prints as an open gap, and is counted in the status block.
 
-    Counts - the protocol total, the grounded/mapped/traced tallies, the sponsor
-    concentration - are computed here, never typed.
+    Counts - the protocol total and the grounded/mapped/traced tallies - are
+    computed here, never typed.
 
 HOW TO RUN
     python3 scripts/build_report.py              # markdown + themed HTML
@@ -105,12 +105,31 @@ def read_protocol_set(path: Path) -> list[dict]:
     return rows
 
 
-def sponsor_tally(rows: list[dict]) -> list[tuple[str, int]]:
-    counts: dict[str, int] = {}
-    for r in rows:
-        name = re.sub(r"\s*\(.*\)", "", r["sponsor"]).strip()
-        counts[name] = counts.get(name, 0) + 1
-    return sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))
+FIGURES = ROOT / "docs" / "report" / "figures"
+
+
+def figure_html(fig: dict) -> str:
+    """One figure, embedded as a data URI so the HTML stays self-contained.
+
+    `fig` is {file, caption, source}. `file` is relative to docs/report/figures/;
+    a missing file fails the build rather than printing a broken image.
+    """
+    import base64
+    import html as _html
+    import mimetypes
+
+    path = FIGURES / fig["file"]
+    if not path.exists():
+        raise BuildError(f"figure {fig['file']!r} not found in {FIGURES.relative_to(ROOT)}/")
+    mime = mimetypes.guess_type(path.name)[0] or "image/png"
+    data = base64.b64encode(path.read_bytes()).decode("ascii")
+    cap = _html.escape(fig.get("caption", "").strip())
+    src = _html.escape(fig.get("source", "").strip())
+    capline = f"<strong>{src}</strong> — {cap}" if src else cap
+    return (
+        f'<figure><img src="data:{mime};base64,{data}" alt="{_html.escape(fig["file"])}">'
+        f'<figcaption style="font-size:0.85em;text-align:left;margin-top:6px">{capline}</figcaption></figure>'
+    )
 
 
 # ---------------------------------------------------------------------- validation
@@ -232,26 +251,6 @@ def render(src: dict, rows: list[dict]) -> str:
     w(src["summary"].strip())
     w("")
 
-    # status block — computed, never typed
-    total = len(src["issues"])
-    unmapped = sum(1 for i in src["issues"]
-                   if not ((i["atlas"].get("patterns") or []) or (i["atlas"].get("footnotes") or [])))
-    untraced = sum(1 for i in src["issues"] if i["trace"]["status"] != "traced")
-    unverified = sum(
-        1 for i in src["issues"] if any((e.get("verified") is False) for e in (i.get("evidence") or []))
-    )
-    w("> **Status.** Against the four tests in `docs/aims.md` — grounded, mapped, traced, stated —")
-    w(f"> this report carries **{total} issues**, of which **{unmapped} are unmapped** against the")
-    w(f"> twelve-pattern atlas and **{untraced} carry no USDM mechanism** from it."
-      + (f" **{unverified}** rest on an" if unverified else ""))
-    if unverified:
-        w("> unverified transcription rather than on the protocol.")
-    w(">")
-    w("> Issues are traced against the SoA pattern atlas and nothing else: the pattern an issue")
-    w("> is, and the USDM mechanism the atlas gives for it. The build refuses to print a traced")
-    w("> verdict that names neither. Plan: `docs/next_steps.md`.")
-    w("")
-
     w("## Part 1 · What these studies are")
     w("")
     w(src["part1"].strip())
@@ -259,28 +258,31 @@ def render(src: dict, rows: list[dict]) -> str:
 
     w("## Part 2 · The protocol set")
     w("")
-    w(f"The set is **{len(rows)} protocols** from ClinicalTrials.gov (real posted protocol documents")
-    w("only), listed with sponsor, indication, SoA form and timing anchor in")
-    w("`docs/project_protocols.md`. In shape it splits into:")
+    w(f"The set is **{len(rows)} protocols** from ClinicalTrials.gov — real posted protocol documents")
+    w("only. In shape it splits into:")
     w("")
     for cat in src["part2"]["categories"]:
         w(f"- **{cat['name']}** — {cat['note']}")
     w("")
-    tally = sponsor_tally(rows)
-    top, n = tally[0]
-    w(f"**Sponsor concentration.** {n} of the {len(rows)} are {top}"
-      f" ({n * 100 // len(rows)}% of the set), across {len(tally)} sponsors in total."
-      " A finding drawn from a set this concentrated reads as one sponsor's template until that")
-    w("is fixed or stated — `docs/next_steps.md` step 5.")
-    w("")
     if src["part2"].get("note"):
         w(src["part2"]["note"].strip())
         w("")
+    # The set itself, printed from docs/project_protocols.md so a reader without the
+    # repo can see it. Read from the one source, never copied into report_source.yaml.
+    w("| NCT | Sponsor | Indication | What it is | SoA form | Timing anchor |")
+    w("|---|---|---|---|---|---|")
+    for r in rows:
+        link = f"[{r['nct']}](https://clinicaltrials.gov/study/{r['nct']})"
+        w(f"| {link} | {r['sponsor']} | {r['indication']} | {r['what']} | {r['soa']} | {r['anchor']} |")
+    w("")
 
     w("## Part 3 · SoA representation issues and USDM impact")
     w("")
     w(src["part3_intro"].strip())
     w("")
+    for fig in src.get("part3_figures") or []:
+        w(figure_html(fig))
+        w("")
 
     for issue in src["issues"]:
         w(f"### Issue {issue['number']} — {issue['title']}")
@@ -292,6 +294,9 @@ def render(src: dict, rows: list[dict]) -> str:
             if ev.get("quote"):
                 for line in ev["quote"].strip().splitlines():
                     w(f"> {line}")
+                w("")
+            for fig in ev.get("figures") or []:
+                w(figure_html(fig))
                 w("")
             if ev.get("verified") is False:
                 w(f"> **Unverified.** {ev.get('caveat', 'Not checked against the protocol.').strip()}")

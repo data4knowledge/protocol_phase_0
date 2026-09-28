@@ -11,121 +11,115 @@ as Phase 0" — it's "can USDM's SoA carry what these tables actually contain."
 
 ## The issue at hand
 
-The evidence is `sources/EMP Study.docx` (Dave's notes + real SoA screenshots, the clearest
-being **J2A-MC-GZGM / NCT05469126**, the clarithromycin + LY3502970 DDI study).
+The starting point is `sources/EMP Study.docx` — Dave's notes plus real SoA screenshots.
 
-> **What that document is, and what it is not (clarified by Dave, 2026-09-21).**
-> `EMP Study.docx` is a **scoping document** — notes plus SoA screenshots, written to frame the
-> problem at the start. It is not protocol evidence and was never meant to be. The issue it was
-> written to raise is **monitoring timelines that span visits and days**: a measurement series
-> that runs as its own schedule across the study-day columns rather than sitting in one cell.
-> That is issues 1 and 5 below, and it is the centre of the question.
+> **What that document is, and what it is not.** A **scoping document** (clarified by Dave,
+> 2026-09-21): notes plus screenshots, written to frame the problem. It is not protocol evidence.
+> The issue it was written to raise is **monitoring timelines that span visits and days** — a
+> measurement series running as its own schedule across the study-day columns rather than
+> sitting in one cell. That is issues 1 and 5 below, and it is the centre of the question.
 >
-> The practical consequence: several strings quoted below and in the report were transcribed off
-> that document's *images* by an earlier session. As scoping notes that is fine. As quotations in
-> a published report they carry the wrong provenance, and one of them is already inconsistent
-> (see issue 2). **NCT05469126 is in `protocol_corpus` with its SoA carved — re-quote each issue
-> from the protocol before the report is finished.**
+> **Its screenshots are of more than one study (established 2026-09-28).** Images 2 and 3 are
+> **J2A-MC-GZGM / NCT05469126**. Images 1, 4, 5 and 6 are a recent
+> **Eli Lilly subcutaneous single-ascending-dose study not on ClinicalTrials.gov** (cGMP,
+> aldosterone/PRA, NT-proBNP); image 7 is a further unposted Lilly study, unidentified. Only
+> GZGM can be quoted as evidence; the rest are context. Posted equivalents were found and
+> onboarded — see `lessons_learned.md`.
 
-These SoAs
-are not exotic science — they are ordinary clin-pharm PK/DDI tables — but the *cells* carry
-timing structure that a naive activity×timepoint grid can't hold. Six patterns — five
-from the cell structure of clin-pharm tables, and a sixth from the cohort structure of
-ascending-dose studies:
+**The quotations live in one place: `docs/report_source.yaml`.** This file names each issue and
+its reading; it does not repeat the evidence, because two copies of a quotation drift.
 
-### 1. Interval / duration activities that cross day boundaries
+These SoAs are not exotic science — mostly ordinary clin-pharm PK/DDI and ascending-dose
+tables — but the *cells* carry timing structure that a plain activity×timepoint grid can't
+hold. Seven issues. The **reading** under each is Dave's proposed modelling (2026-09-28); none is
+yet named against the atlas. The worked example for several of them is NCT06085482, whose
+handcrafted USDM exists as a **vanilla** copy (timing left in footnote conditions) and an
+**improved** copy (`_I`, timing moved into a separate *Dose and Monitor* profile timeline).
 
-A "24-hour urine collection" is not a point in time; it's a collection **over an interval**,
-recorded in bins. In GZGM these bins are 8-hour (4-hour in some studies) and they run
-straight across the study-day columns:
+### 1. Dosing profiles — precise timing held in a secondary timeline, intervals included
 
-> `-24 to -16h, -16 to -8h, -8 to 0h, 0 to 8h, 8 to 16h, 16 to 24h` … then `48 to 56h, 56 to 64h, 64 to 72h`
+Timing written as a note ("sampling times are relative to the oral dose") with running hours in
+the cells, often for several activities at once. Includes **interval** activities — a urine
+collection over 0–12 h, 12–24 h, 24–36 h across the day columns, with a tolerance on the
+interval's *end* (NCT04014361). The scoping document showed bins that also start *before*
+dosing; no posted protocol in the set shows that yet.
 
-Each bin is an activity with a **start and an end**, not a mark against a single timepoint.
-The table merges cells across day columns to show it. Note two things: the interval can
-**begin before dosing** (the `-24 to -16h` bins), and a single logical activity spans
-several columns.
+*Reading:* a **profile** — a secondary timeline launched from an activity on the main timeline,
+running in parallel with it (as in NCT06085482 `_I`). Open: an interval (start → end, tolerance
+on the end) inside a profile of points; a second anchor inside one profile (the IV dose at 6 h).
 
 ### 2. Dose-relative timing in extended-hour notation
 
-PK sampling is timed in **running hours relative to the dose**, well past 24:
+PK timed in running hours from the dose, past 24, with the calendar day in parentheses —
+`24 (D2) … 96 (D5)`, and in a crossover a second series restarting at the Period 2 dose
+(`… 120 (D26), 168 (D28), 240 (D31)`). The primary coordinate is elapsed time from dosing; the
+"(Dn)" is a rendering. Dave's note: it must accept `24:00 hr, 36:00 hr, 48:00 hr, 72:00 hr …`.
 
-> `P, 0.5, 1, 2, 4, 6, 8, 12, 16` then `24 (D2), 36 (D2), 48 (D3), 72 (D4), 96 (D5)` … `120 (D26), 168 (D28), 240 (D31)` — *"Times are relative to LY dosing"*
-
-**Unverified — the series above does not run continuously.** `96 (D5)` followed by `120 (D26)`
-cannot both be measured from one dose; 120 h after a Day-1 dose is Day 6. The likeliest reading is
-that this concatenates two periods of a crossover, the later hours running from a second dose
-around Day 21 (120 h → D26, 168 h → D28, 240 h → D31, which is self-consistent). If so, the
-transcription has merged two series and the "(Dn) is the calendar day the running hour falls on"
-gloss is right per-period but wrong across the join. **Check against the PDF before quoting.**
-
-The clock notation Dave calls out explicitly: it must accept `24:00 hr, 36:00 hr, 48:00 hr,
-72:00 hr …` — i.e. hours that keep counting rather than resetting to a day+clock time. The
-"(D2)"/"(D31)" in parentheses is the calendar day the running hour happens to fall on; the
-**primary** coordinate is the elapsed hour from dosing, not the study day the column implies.
+*Reading:* the **same as issue 1** — the running hours are the profile's timings. Specific here:
+the profile launched once per crossover period, restarting its clock.
 
 ### 3. "P" — a predose anchor in individual cells
 
-A literal `P` (predose) appears **inside cells**, per procedure, per period: `P` for the
-Day-1 Medical Assessment and ECG, `P, 0.5, 1, 2 …` heading a PK series, `P (24 hr)` for a
-coproporphyrin draw. It's a reusable relative anchor meaning "immediately before the dose in
-*this* period" — and in a two-period crossover it re-anchors in Period 2. Dave's note:
-*"need a 'P' for predose option for each cell."*
+A literal `P` inside cells, per procedure, per period — heading a PK series, marking a
+Day-1 assessment. Dave's note: *"need a 'P' for predose option for each cell."* What it means is
+often not stated (NCT06085482: "P = predose (oral)", nothing more). Where it is stated it is a
+**window** — "within 1 hour prior to dosing" is the commonest form across the corpus — and it
+can be a small profile of its own (NCT02759107: predose ECGs "in triplicates every 15 minutes for
+1 hour"). A further anchor: later days "at a time matched to predose".
 
-### 4. Footnote-encoded scheduling semantics
+*Reading:* P is the profile's first timepoint; its timing before the dose should be specified
+exactly — five minutes, or several hours — and where the protocol is silent the value is a
+modelling choice, recorded as one.
 
-Dave's note: *"Heavy usage of footnotes."* The cell often carries only `Xᵇ` or `Xᶜ`; the
-actual timing rule lives in the footnote. Observed in the screenshots:
+### 4. Ordering of co-timed activities, and timing relative to another activity
 
-- **Windows:** *"Day -1 vitals should be performed within ± 1.5 hours of the scheduled time."*
-- **Triplicate + borrowed timing:** *"Supine BP and pulse rate … measured in triplicate at predose and 12h, 24h, 48h, 72h and 96h to match PK collection timing"* — the cell shows `Xᶜ`; the count and the times are in the note.
-- **Conditional repeats:** injection-site assessment *"repeated daily until resolution"*, plus *"Failure to administer … will not result in a protocol deviation."*
-- **Procedure ordering:** *"If multiple procedures take place at the same time point, the order should be: ECG, vital signs, blood samples."* — transcribed, not verified. The report quotes this footnote too; the two copies are identical today, and the duplication is what will let them drift again.
+One note for the whole table: "if multiple procedures take place at the same time point" do
+ECG, then vital signs, then blood samples (NCT05469126, NCT04014361). Its loose form places one
+activity relative to another without a gap — vitals and ECGs "before, but as close as possible
+to, the PK sample times" (NCT02759107).
 
-None of that is representable by a tick in a cell; it is timing, repetition, conditionality
-and ordering expressed as prose attached to the cell.
+*Reading:* **logic within a timeline** — a single visit becomes several timepoints, and the
+timepoints order the activities. A common pattern; sometimes the gap is timed ("ECG 30 minutes
+before vital signs"). NCT06085482 `_I` does not do this yet — its ordering note is still a
+condition.
 
 ### 5. Parallel timelines that start before the dose
 
-Some sampling runs as its own series **beginning the day before dosing** and continuing
-across it — coproporphyrin sampled `0, 0.5, 1, 2, 4, 6, 8, 12, 16 hr` on Day -1, then
-`P (24 hr)` on Day 1. Combined with the pre-dose urine bins (#1), the SoA has a **second
-timeline alongside the main dose-anchored one, whose zero is not the dose** and which spans
-the dosing moment. (This is the pre-dose-start angle of the already-known continuous /
-parallel-monitoring case — see `lessons_learned.md`.)
+A series running as its own timeline, spanning the dose: coproporphyrin from 8 am on Day -1
+across the dose (NCT05469126); ambulatory BP from a 24-hour baseline on Day -1 and "initiated
+approximately 2 hours prior to dosing" on dosing days (NCT04014361). This is the pre-dose-start
+angle of the already-settled continuous-monitoring case (`lessons_learned.md`).
+
+*Reading:* a **parallel profile running in combination with the main timeline**; the issue is
+**synchronisation** between them. NCT06085482 `_I` ties each profile timepoint to its main-
+timeline encounter. Open: a profile whose zero is a clock time on a baseline day, not a dose.
 
 ### 6. Dose-escalation cohorts — the same schedule, re-run per cohort
 
-*Added 2026-09-21 when SAD and MAD studies were brought into scope (see below). This
-issue is **grounded but not traced** — the USDM verdict is open.*
+*Added 2026-09-21 when SAD and MAD studies were brought into scope.*
 
-A Single Ascending Dose (SAD) or Multiple Ascending Dose (MAD) study prints **one** SoA
-and runs it **many times**: cohort 1 at the lowest dose, cohort 2 at the next, and so on,
-each cohort's schedule identical except for the dose administered and the calendar it runs
-on. The table itself carries no cohort column — the cohort dimension lives in the design
-narrative and in footnotes. Four things come with it:
+A SAD or MAD study prints **one** SoA and runs it **many times**, one cohort per dose level; the
+table carries no cohort column. With it come the **cohort axis**, **sentinel dosing** (a pair
+dosed first, the rest after a stated interval), **escalation gates** (cohort *n+1* conditional
+on the safety review of cohort *n*), and **MAD repeat-dosing days**. NCT04014361's Part A
+interleaves two cohorts across three periods, doses alternating between them, with "Safety
+review completed after each dose level prior to escalation".
 
-- **The cohort axis.** The same activity×timepoint grid is instantiated per dose level.
-  Whether that is one schedule parameterised by dose, or *n* schedules, is the question.
-- **Sentinel dosing.** Within a cohort, a sentinel pair (typically one active, one placebo)
-  is dosed first and the remainder follow only after a stated interval — a **within-cohort
-  split with its own offset**, against a single printed row.
-- **Escalation decision gates.** Dosing of cohort *n+1* is conditional on a safety review of
-  cohort *n*, and timed relative to it ("not before N days after the last participant in the
-  preceding cohort"). The gate is a condition on whether and when the next instance runs.
-- **Repeat-dosing days (MAD).** Dosing runs Day 1…Day *N* with a full intensive PK profile on
-  the first and last dosing days only, troughs in between, and the middle days collapsed into
-  one spanning "daily" cell — issue 1's merged-cell problem, driven by repetition rather
-  than by an interval.
+*Reading:* **needs thinking** — to be added to the SoA Patterns document (`protocol_soa_patterns`)
+as a pattern in its own right. `multi_track` is the nearest existing pattern (1.0% of that scan).
 
-**Evidence already in hand.** Twelve ascending-dose protocols, already onboarded in
-`protocol_corpus` and folded into the chosen list on 2026-09-21. Four carry a reviewer-confirmed
-timeline count; **NCT04586920** (SAD + MAD, n=104) is counted at **6 timelines**, the highest
-in the set. What drives that count is not yet established — it needs reading, not assuming.
+### 7. Footnote-encoded windows, repeat counts and conditional repeats
 
-**Open question, not a claim.** Is this the atlas's `multi_track` pattern, or something it has
-no pattern for? `multi_track` is the rarest in the 169-protocol scan at 1.0%, so thin coverage is
-likely. Not placed, not traced — do not state either way until it is.
+*Split out of issue 4 on 2026-09-28.* The cell shows `Xᵇ` or `Xᶜ`; the rule is in the footnote.
+Seen only in the unposted Lilly SC SAD study: (b) a window — "within ± 1.5 hours of the scheduled
+time"; (c) a repeat count on borrowed times — "in triplicate at predose and 12h … 96h to match
+PK collection timing"; (d) a conditional repeat — injection-site assessment "repeated daily
+until resolution" if reactions persist at 72 hours.
+
+*Reading:* (b) like issue 4, precise timing on a timepoint; (c) a **mini profile** at each
+main-timeline timepoint it applies to; (d) a **parallel timeline with a condition** — the same
+pattern as a daily diary from informed consent to study end, with different timings: entry
+depends on the 72-hour finding, exit is resolution.
 
 ### Why these are the target
 

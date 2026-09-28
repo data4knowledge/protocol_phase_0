@@ -7,11 +7,11 @@ descriptors from the read (see `lessons_learned.md` for the SoA-shape findings).
 Scope boundary: `docs/aims.md`. A rejected protocol stays in `protocol_corpus`; rejection is
 this project's judgement about the analysis, never a statement about the corpus.
 
-## Chosen — 36
+## Chosen — 38
 
 | NCT | Sponsor | Indication | What it is | SoA form | Timing anchor |
 |---|---|---|---|---|---|
-| NCT05469126 | Eli Lilly (Loxo) | Healthy | J2A-MC-GZGM — clarithromycin + LY3502970 DDI (the EMP "Example 2" screenshots) | grid | dose-relative |
+| NCT05469126 | Eli Lilly (Loxo) | Healthy | J2A-MC-GZGM — clarithromycin + LY3502970 DDI | grid | dose-relative |
 | NCT05176314 | Eli Lilly (Loxo) | Healthy | pirtobrutinib + rosuvastatin DDI | grid | dose-relative |
 | NCT06085482 | Eli Lilly | Healthy | LY3502970 Phase 1 | grid | dose-relative |
 | NCT05444556 | Eli Lilly | Healthy | imlunestrant, female healthy participants (crossover) | grid | dose-relative |
@@ -47,16 +47,15 @@ this project's judgement about the analysis, never a statement about the corpus.
 | NCT04604795 | GlaxoSmithKline | Celiac Disease | single + repeat dose escalation, n=65 | grid (2) | dose-relative / cohort |
 | NCT04147715 | Shionogi | Healthy | SAD + food effect, n=98 | **none extracted** | dose-relative / cohort |
 | NCT06181006 | Eli Lilly | Healthy | SAD — LOXO-305, n=24 | **none extracted** | dose-relative / cohort |
+| NCT04014361 | Eli Lilly | Healthy | **SAD + DDI + MAD + formulation/food effect** — LY3154885 (J1Z-MC-HUAA), n=36. Part A: urine in 12 h intervals across Day 1/Day 2 with an end window; ABPM starts pre-dose; interleaved cohorts with a safety-review gate | grid (4) | dose-relative / cohort |
+| NCT02759107 | Eli Lilly | Healthy / T2DM | SAD + MAD — tirzepatide (I8F-MC-GPGA), n=142. Footnotes time vitals/ECG relative to PK draws | grid (2) | dose-relative / cohort |
 
-**Twelve of the 36 are ascending-dose (SAD / MAD), added 2026-09-21.** Already onboarded in
-`protocol_corpus`, so no new ClinicalTrials.gov search was needed; four carry a
-reviewer-confirmed timeline count (NCT04586920 = 6, NCT04178733 = 2, NCT04230122 = 1,
-NCT04411628 = 1). They are the evidence for issue 6.
-
-**Sponsor concentration is the standing weakness.** Ten of the twelve ascending-dose entries
-are Eli Lilly, on a list that was already Lilly-heavy. Until that is fixed or stated, an
-issue-6 finding reads as one sponsor's template rather than a property of the design —
-`docs/next_steps.md` step 5.
+**Fourteen of the 38 are ascending-dose (SAD / MAD).** Twelve were added 2026-09-21, already
+onboarded in `protocol_corpus`. **NCT04014361** and **NCT02759107** were added 2026-09-28 as posted
+equivalents of the unposted Lilly study behind the `sources/EMP Study.docx` screenshots (see
+`lessons_learned.md`). Six carry a reviewer-confirmed timeline count (NCT04586920 = 6,
+NCT04178733 = 2, NCT04230122 = 1, NCT04411628 = 1, NCT04014361 = 4, NCT02759107 = 2). They are
+the evidence for issue 6.
 
 ---
 

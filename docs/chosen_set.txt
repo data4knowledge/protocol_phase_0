@@ -1,8 +1,8 @@
-# protocol_phase_0 chosen set — 36 protocols
+# protocol_phase_0 chosen set — 38 protocols
 #
 # The analysis set in docs/project_protocols.md. Regenerate from that table; it is
 # the source of truth, this file is a convenience for --ids-from.
-# Written 2026-09-21.
+# Written 2026-09-28.
 #
 NCT05469126
 NCT05176314
@@ -40,3 +40,5 @@ NCT04682106
 NCT04604795
 NCT04147715
 NCT06181006
+NCT04014361
+NCT02759107
