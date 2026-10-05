@@ -98,8 +98,11 @@ summary: |
 
 part1: |
   A **Phase 0 / exploratory study** gives a sub-therapeutic exposure under a reduced preclinical
-  package to gather early PK, PD, mechanistic or imaging data — not safety or efficacy, and not
-  therapeutic benefit. The set used here is broader: **early-phase experimental medicine**.
+  package to gather early PK, PD, mechanistic or imaging data, to find early signals for potential safety issues and/or that pre-clinical models and biomarkers can be translated to human clinical trials to show efficacy, although not providing 
+  therapeutic benefit.
+  These trials can also be performed at specialized research units as they require specific equipment, e.g. use radioactive decay of positron-emitting isotopes in molecules for PET imaging.
+  
+  The set used here is broader: **early-phase experimental medicine**.
 
   The operative boundary is not size or duration. It is that **the SoA is anchored on an
   intervention and timed relative to it in sub-day units, rather than on a calendar of visits.**
@@ -294,6 +297,9 @@ issues:
           Across a wider collection of 506 posted protocols, 93 state a predose limit in their text; the
           commonest are "within 1 hour" (18), "within 30 minutes" (15) and "within 2 hours" (12)
           of dosing, and the limit can differ by activity within one protocol.
+
+
+          Note: Using predose in clinical trials is a way of saying that the timing of something is not important, except that it has to be made before dose.
     demands: >-
       "P" specified exactly: the timing before the dose that it permits — five minutes, or several
       hours — per activity where the protocol distinguishes them, resolving to the dose of the
@@ -340,6 +346,10 @@ issues:
       An order among activities that share one scheduled time, and sometimes a gap between them
       ("ECG 30 minutes before vital signs") — stated once for the whole table, so it applies
       wherever activities coincide.
+
+
+      Note: You cannot always force site staff to do everything in a certain order. Site procedures might be different. So if they can do it in the suggested order it is perfect, but reality does not allow it.
+      E.g. the room for doing X might be occupied, so instead of waiting for X to be done, do Y first, then X.
     atlas:
       patterns: []
       footnotes: []
@@ -391,6 +401,12 @@ issues:
     demands: >-
       A **second timeline alongside** the main one, whose zero may not be the dose and which spans
       the dosing moment, kept in step with the main timeline's days.
+
+
+      Note: The anchor we have in USDM is the Analysis anchor, not the site staff anchor.
+      The "anchor" for site staff is that today I'm giving Subject 1 dose at 08.00 and Subject 2 dose at 09.00.
+      Which means that I have to start X, Y and Z for Subject 1 at 07.30 and for Subject 2 at 08.15 because I have a daily stand up at 08.45.
+      So flexibility is key for them to be able to adapt to their other activities.
     atlas:
       patterns: []
       footnotes: []
