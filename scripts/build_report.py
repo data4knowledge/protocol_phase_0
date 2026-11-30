@@ -13,35 +13,23 @@ WHY THIS EXISTS
     markdown. **Do not hand-edit `docs/report/early_phase_soas.md` — it is
     overwritten.** Edit the YAML.
 
-WHAT IT ENFORCES (from docs/aims.md, "What counts as done")
-    An issue is finished only if it is grounded, mapped, traced and stated. This
-    script cannot judge prose, but it can refuse to let the report claim more than
-    the source supports.
+WHAT IT ENFORCES
+    This script cannot judge prose, but it can refuse to let the report claim more
+    than the source supports.
 
-    SIX conditions fail the build (exit non-zero, nothing written):
+    THREE conditions fail the build (exit non-zero, nothing written):
 
-    1. `trace.status` is not one of traced / open / mixed.
-    2. `trace.status: traced` with no `trace.refs`. The aims file defines traced as
-       named against the SoA pattern atlas; a verdict naming nothing is an assertion,
-       which is the failure mode this project keeps hitting.
-    3. A `trace.refs` entry that is not an atlas mechanism (A-K).
-    4. An `atlas.patterns` or `atlas.footnotes` name that is not in the atlas
-       vocabulary held in the source, which is copied from
-       `protocol_soa_patterns/docs/reports/soa_patterns.html`.
-    5. An evidence `protocol` that is not in the chosen set.
-    6. A malformed protocol table in `docs/project_protocols.md`.
+    1. An issue with no `analysis`, or an empty one.
+    2. An evidence `protocol` that is not in the chosen set.
+    3. A malformed protocol table in `docs/project_protocols.md`.
 
-    Two things are reported rather than enforced, because they are findings about the
-    work and not errors in it:
+    One thing is reported rather than enforced, because it is a finding about the
+    work and not an error in it: evidence carrying `verified: false` prints an
+    "Unverified" callout beneath the quotation, in the report itself. A provenance
+    warning that lives only in an internal document warns nobody.
 
-    - Evidence carrying `verified: false` prints an "Unverified" callout beneath the
-      quotation, in the report itself. A provenance warning that lives only in an
-      internal document warns nobody.
-    - An issue naming no atlas pattern or footnote category counts as not placed,
-      prints as an open gap, and is counted in the status block.
-
-    Counts - the protocol total and the grounded/mapped/traced tallies - are
-    computed here, never typed.
+    Counts - the protocol total and the grounded tally - are computed here, never
+    typed.
 
 HOW TO RUN
     python3 scripts/build_report.py              # markdown + themed HTML
@@ -138,44 +126,16 @@ def figure_html(fig: dict) -> str:
 def validate(src: dict, rows: list[dict]) -> list[dict]:
     """Hard failures raise. Otherwise return one status row per issue.
 
-    The row is the four tests from `docs/aims.md`, so the build prints the state of
+    The row is the grounded test, so the build prints the state of
     the work rather than a list of complaints.
     """
     rowstats: list[dict] = []
     ids = {r["nct"] for r in rows}
-    vocab = src["atlas"]
 
     for issue in src["issues"]:
         num = issue["number"]
-        trace = issue.get("trace") or {}
-        status = trace.get("status")
-        if status not in {"traced", "open", "mixed"}:
-            raise BuildError(f"issue {num}: trace.status is {status!r}, expected traced/open/mixed")
-        if status == "traced" and not trace.get("refs"):
-            raise BuildError(
-                f"issue {num} claims trace.status: traced with no trace.refs.\n"
-                f"  docs/aims.md defines traced as named against the SoA pattern atlas:\n"
-                f"  the pattern it is, and the USDM mechanism (A-K) the atlas gives for it.\n"
-                f"  Either add the mechanisms, or set status to open."
-            )
-
-        atlas = issue.get("atlas") or {}
-        for field, allowed in (("patterns", vocab["patterns"]), ("footnotes", vocab["footnotes"])):
-            for name in atlas.get(field) or []:
-                if name not in allowed:
-                    raise BuildError(
-                        f"issue {num}: atlas.{field} names {name!r}, which is not in the atlas.\n"
-                        f"  The vocabulary is in docs/report_source.yaml, copied from\n"
-                        f"  protocol_soa_patterns/docs/reports/soa_patterns.html."
-                    )
-        placed = bool(atlas.get("patterns") or atlas.get("footnotes"))
-
-        for ref in trace.get("refs") or []:
-            if ref not in vocab["mechanisms"]:
-                raise BuildError(
-                    f"issue {num}: trace.refs names {ref!r}, which is not an atlas mechanism.\n"
-                    f"  Valid: {', '.join(sorted(vocab['mechanisms']))}."
-                )
+        if not str(issue.get("analysis") or "").strip():
+            raise BuildError(f"issue {num}: no analysis. Every issue needs one.")
 
         evidence = issue.get("evidence") or []
         for ev in evidence:
@@ -193,8 +153,6 @@ def validate(src: dict, rows: list[dict]) -> list[dict]:
             # with no evidence at all is not grounded, so require evidence to exist
             # AND none of it to be flagged unverified.
             "grounded": bool(evidence) and not any(ev.get("verified") is False for ev in evidence),
-            "mapped": placed,
-            "traced": status == "traced",
         })
     return rowstats
 
@@ -202,24 +160,16 @@ def validate(src: dict, rows: list[dict]) -> list[dict]:
 def print_status(rowstats: list[dict], n_protocols: int) -> None:
     """One table, not a list of complaints.
 
-    Each column is a test from `docs/aims.md`: grounded (evidence read from the
-    protocol, not transcribed), mapped (placed against the twelve-pattern atlas),
-    traced (the USDM mechanism the atlas gives for that pattern). An issue passes
-    all three, or it is not finished.
+    grounded = evidence read from the protocol, not transcribed.
     """
-    def mark(ok: bool) -> str:
-        return "  yes  " if ok else "  NO   "
-
-    print(f"\n{n_protocols} protocols, {len(rowstats)} issues. Tests from docs/aims.md:\n")
-    print("        grounded  mapped  traced   issue")
+    print(f"\n{n_protocols} protocols, {len(rowstats)} issues.\n")
+    print("        grounded   issue")
     for r in rowstats:
-        print(f"  {r['number']}   {mark(r['grounded'])}{mark(r['mapped'])}{mark(r['traced'])}  {r['title'][:52]}")
-    done = sum(1 for r in rowstats if r["grounded"] and r["mapped"] and r["traced"])
-    print(f"\n  {done} of {len(rowstats)} issues pass all three.")
+        print(f"  {r['number']}   {'  yes  ' if r['grounded'] else '  NO   '}    {r['title'][:52]}")
+    done = sum(1 for r in rowstats if r["grounded"])
+    print(f"\n  {done} of {len(rowstats)} issues grounded.")
     if done < len(rowstats):
         print("  grounded NO = no evidence, or evidence flagged verified: false")
-        print("  mapped   NO = no atlas pattern named in docs/report_source.yaml")
-        print("  traced   NO = trace.status is open, i.e. no atlas mechanism (A-K) given")
     print()
 
 
@@ -303,24 +253,7 @@ def render(src: dict, rows: list[dict]) -> str:
                 w("")
         w(f"**What it demands.** {issue['demands'].strip()}")
         w("")
-        atlas = issue["atlas"]
-        pats = atlas.get("patterns") or []
-        fns = atlas.get("footnotes") or []
-        if pats or fns:
-            bits = []
-            if pats:
-                bits.append("pattern " + ", ".join(f"`{p}`" for p in pats))
-            if fns:
-                bits.append("footnote category " + ", ".join(f"`{f}`" for f in fns))
-            line = "; ".join(bits)
-        else:
-            line = "**not yet placed**"
-        w(f"**Atlas:** {line}." + (f" {atlas['note'].strip()}" if atlas.get("note") else ""))
-        w("")
-        trace = issue["trace"]
-        head = {"traced": "traced", "open": "OPEN", "mixed": "mixed"}[trace["status"]]
-        refs = (" (atlas mechanism " + ", ".join(trace["refs"]) + ")") if trace.get("refs") else ""
-        w(f"**USDM status: {head}{refs}.** {trace['verdict'].strip()}")
+        w(f"**Analysis:** {issue['analysis'].strip()}")
         w("")
 
     w("### Where this leaves USDM")

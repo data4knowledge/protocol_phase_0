@@ -4,6 +4,9 @@ Decisions and knowledge we don't want to lose. Append on new decisions/facts; re
 
 ## Project scope & architecture
 
+- **REVERSED 2026-11-30 — see "Session lessons — 2026-11-30" at the end.** The SoA patterns are
+  now a working reference that changes as we learn, not a standard to trace against, and the
+  atlas vocabulary and trace checks are gone from the yaml and the build. Kept as history:
 - **Issues are traced against the SoA pattern atlas, and nothing else (Dave, 2026-09-21).**
   `protocol_soa_patterns/docs/reports/soa_patterns.html` is the reference: **12 patterns**
   (`normal`, `pk_profile`, `cycles`, `extension_period`, `subsidiary_tables`, `multi_track`,
@@ -355,6 +358,8 @@ NCT06390098 in `protocol_corpus/docs/issues.md`.
   assembles `docs/report/early_phase_soas.md`, then chains to `report_theme/build.py`.
   **The markdown is overwritten — never hand-edit it.** Six conditions fail the build, the useful
   two being a `traced` verdict with no atlas mechanism, and any atlas name outside the vocabulary.
+  *(Superseded 2026-11-30: the atlas checks are removed; the build now fails on a missing
+  analysis, a protocol outside the chosen set, or a broken protocol table.)*
   Every count in the report is computed. It exists because the hand-typed version drifted: 26 vs
   27 protocols, one footnote quoted two ways in two files, three issues marked traced citing
   nothing.
@@ -370,3 +375,25 @@ NCT06390098 in `protocol_corpus/docs/issues.md`.
   which was recorded in two documents as a verified fact and drove the ranked next step for
   several hours. A reviewer that only reads what a session wrote about itself finds nothing.
 
+## Session lessons — 2026-11-30
+
+- **The SoA patterns are a working reference, not a standard (Dave, 2026-11-30).** They will
+  change as a result of the protocol corpus work — we are learning. So issues are no longer
+  "mapped" and "traced" against a fixed atlas vocabulary. Each issue carries one **analysis**:
+  how USDM would carry it, with the reasoning, and what is still open. Where an issue shows a
+  shape the patterns miss or get wrong, the change goes to `protocol_soa_patterns`. The
+  done tests in `aims.md` are now grounded and analysed.
+- **The honesty rule survives the change.** No USDM claim without its reasoning, or it is
+  marked a guess. Dropping the atlas does not license asserting gaps.
+- **The report must stand alone.** Bare pattern ids (`multi_track`, mechanism letters) meant
+  nothing without the other report open. The "Atlas:" and "USDM status:" lines were removed;
+  the per-issue item is "Analysis:" only, and the "(Dave, date)" attributions on the readings
+  are gone. In the yaml, `trace: {status, refs, verdict}` became a single `analysis:` field.
+- **The atlas lines were empty anyway.** All seven issues had blank pattern lists and
+  "To be marked." — the comparison had never been done, and where it would have been, it
+  largely repeated the analysis. The one useful part, "is this shape new?", belongs as a
+  sentence inside the analysis.
+- **Done is the report being acceptable (Dave, 2026-11-30).** The per-issue done tests and the
+  closure-pass requirement are gone from `aims.md`. This project raises issues; it does not hold
+  next steps for other projects. Issue 6's conclusion is that the cohort axis is a new SoA
+  pattern — raised in the report, end of. `next_steps.md` holds no steps.

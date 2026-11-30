@@ -24,7 +24,7 @@ THE DEFAULT HUNT
     Phase 1 set on 2026-06-29.
 
     To run a different hunt, change `DEFAULT_KEYWORDS` — do not write a second script.
-    For the ascending-dose search in `docs/next_steps.md` step 5, that means
+    For an ascending-dose search, that means
     "single ascending dose" OR "multiple ascending dose" OR "first in human",
     everything else unchanged.
 

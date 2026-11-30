@@ -29,11 +29,8 @@ which catalogued twelve SoA patterns over 169 protocols with a populated SoA, an
 footnote categories over 1,759 footnotes in 147 of them, and concluded USDM carries them all. That scan is thin on exactly this population, so this
 report works the delta.
 
-**What changed in v0.2.0.** Each issue now carries a proposed modelling reading, and one
-handcrafted protocol (NCT06085482) shows the main one worked through: a vanilla USDM copy with
-the timing left in footnote conditions, beside an improved copy with that timing moved into a
-separate profile timeline. The footnote windows, repeat counts and conditional repeats are
-split out as a new issue 7. Readings are not yet named against the atlas.
+**What changed in v0.3.0.** Each issue now carries a single analysis of how USDM would
+carry it, and the dose-escalation cohort axis (issue 6) is raised as a new SoA pattern.
 
 ## Part 1 · What these studies are
 
@@ -110,10 +107,8 @@ Rejection is a judgement about this analysis, not about the protocols.
 
 ## Part 3 · SoA representation issues and USDM impact
 
-Each issue names what the SoA shows, what that demands of the model, where it sits against the
-twelve-pattern atlas, and the USDM status. The **reading** under each status is the proposed
-modelling (Dave, 2026-09-28); it becomes *traced* only when the atlas pattern and the USDM
-mechanism (A–K) it gives are named.
+Each issue names what the SoA shows, what that demands of the model, and an analysis of how it
+would be modelled in USDM.
 
 **The worked example is NCT06085482.** Its SoA has been hand-modelled in USDM twice. The
 **vanilla** copy has one main timeline, with every timing note carried as a condition
@@ -147,9 +142,7 @@ dose at 6 h. Several issues below are read against that pair.
 
 **What it demands.** The full precise timing extracted — often several activities sharing one set of timepoints — with care over what "P" / predose means (issue 3), held as a timeline that runs in parallel with the main one. An interval activity additionally needs its start *and* end, with a tolerance that may sit on the end (±30 minutes of 36 h).
 
-**Atlas:** **not yet placed**. To be marked.
-
-**USDM status: OPEN.** **Reading (Dave, 2026-09-28): a profile** — the precise timing written as notes becomes a secondary timeline launched from an activity on the main timeline, as in NCT06085482's improved copy. **Open within it:** how an *interval* (start → end, tolerance on the end) sits in a profile whose timepoints are points; and a second anchor inside one profile (NCT06085482's 2–15 minute samples timed from the IV dose, not the oral dose).
+**Analysis:** A profile — the precise timing written as notes becomes a secondary timeline launched from an activity on the main timeline, as in NCT06085482's improved copy. **Open within it:** how an *interval* (start → end, tolerance on the end) sits in a profile whose timepoints are points; and a second anchor inside one profile (NCT06085482's 2–15 minute samples timed from the IV dose, not the oral dose).
 
 ### Issue 2 — Dose-relative timing in extended-hour notation
 
@@ -163,9 +156,7 @@ dose at 6 h. Several issues below are read against that pair.
 
 **What it demands.** The primary coordinate is **elapsed time from dosing**; the "(D2) … (D31)" is the calendar day the offset lands on — a rendering, not the stored value.
 
-**Atlas:** **not yet placed**. To be marked.
-
-**USDM status: OPEN.** **Reading (Dave, 2026-09-28): the same as issue 1.** The running hours are the profile's timings; the "(Dn)" is a label. What remains specific here is the crossover: the profile launched once per period, restarting its clock at each dose.
+**Analysis:** The same as issue 1. The running hours are the profile's timings; the "(Dn)" is a label. What remains specific here is the crossover: the profile launched once per period, restarting its clock at each dose.
 
 ### Issue 3 — "P": a predose anchor in individual cells
 
@@ -189,9 +180,7 @@ Note: Using predose in clinical trials is a way of saying that the timing of som
 
 **What it demands.** "P" specified exactly: the timing before the dose that it permits — five minutes, or several hours — per activity where the protocol distinguishes them, resolving to the dose of the right period in a crossover.
 
-**Atlas:** **not yet placed**. To be marked.
-
-**USDM status: OPEN.** **Reading (Dave, 2026-09-28):** seen inside issues 1 and 2 — P is the profile's first timepoint, and its timing before the dose should be stated precisely rather than left as a label. Where the protocol gives none, the value is a modelling choice and should be recorded as one. "At a time matched to predose" is a further anchor to settle.
+**Analysis:** Seen inside issues 1 and 2 — P is the profile's first timepoint, and its timing before the dose should be stated precisely rather than left as a label. Where the protocol gives none, the value is a modelling choice and should be recorded as one. "At a time matched to predose" is a further anchor to settle.
 
 ### Issue 4 — Ordering of co-timed activities, and timing relative to another activity
 
@@ -209,9 +198,7 @@ Note: Using predose in clinical trials is a way of saying that the timing of som
 
 Note: You cannot always force site staff to do everything in a certain order. Site procedures might be different. So if they can do it in the suggested order it is perfect, but reality does not allow it. E.g. the room for doing X might be occupied, so instead of waiting for X to be done, do Y first, then X.
 
-**Atlas:** **not yet placed**. To be marked.
-
-**USDM status: OPEN.** **Reading (Dave, 2026-09-28): logic within a timeline.** A single visit becomes several timepoints, and the timepoints order the activities — the first does the ECG, the second the vital signs, the third the blood samples. A common pattern; sometimes the gap is timed. NCT06085482's improved copy does not yet do this — its ordering note is still a condition, and PREDOSE holds five activities at one timepoint.
+**Analysis:** Logic within a timeline. A single visit becomes several timepoints, and the timepoints order the activities — the first does the ECG, the second the vital signs, the third the blood samples. A common pattern; sometimes the gap is timed. NCT06085482's improved copy does not yet do this — its ordering note is still a condition, and PREDOSE holds five activities at one timepoint.
 
 ### Issue 5 — Parallel timelines that start before the dose
 
@@ -233,9 +220,7 @@ Note: You cannot always force site staff to do everything in a certain order. Si
 
 Note: The anchor we have in USDM is the Analysis anchor, not the site staff anchor. The "anchor" for site staff is that today I'm giving Subject 1 dose at 08.00 and Subject 2 dose at 09.00. Which means that I have to start X, Y and Z for Subject 1 at 07.30 and for Subject 2 at 08.15 because I have a daily stand up at 08.45. So flexibility is key for them to be able to adapt to their other activities.
 
-**Atlas:** **not yet placed**. To be marked.
-
-**USDM status: OPEN.** **Reading (Dave, 2026-09-28): a parallel profile running in combination with the main timeline; the issue is synchronisation between the two.** In NCT06085482's improved copy each profile timepoint carries its main-timeline encounter (Day 1 … Day 9), which is one way the two are tied. Open: a profile whose anchor is a clock time on a baseline day (8 am Day -1) rather than a dosing activity.
+**Analysis:** A parallel profile running in combination with the main timeline; the issue is synchronisation between the two. In NCT06085482's improved copy each profile timepoint carries its main-timeline encounter (Day 1 … Day 9), which is one way the two are tied. Open: a profile whose anchor is a clock time on a baseline day (8 am Day -1) rather than a dosing activity.
 
 ### Issue 6 — Dose-escalation cohorts — the same schedule, re-run per cohort
 
@@ -249,9 +234,7 @@ Note: The anchor we have in USDM is the Analysis anchor, not the site staff anch
 
 **What it demands.** A cohort or dose-level dimension over an otherwise identical schedule, plus a place for the escalation gate to live.
 
-**Atlas:** **not yet placed**. To be marked.
-
-**USDM status: OPEN.** **Reading (Dave, 2026-09-28): needs thinking.** To be added to the *SoA and Footnote Patterns* report as a pattern in its own right. `multi_track` is the nearest existing pattern and the rarest in that scan (1.0%). Nothing about this issue is stated as a finding.
+**Analysis:** A new SoA pattern: one schedule, run once per cohort, with an escalation gate between cohorts. The nearest existing pattern is parallel arms running different schedules — here the schedule is the same each time — and it is the rarest in that scan (1.0%).
 
 ### Issue 7 — Footnote-encoded windows, repeat counts and conditional repeats
 
@@ -267,30 +250,24 @@ Note: The anchor we have in USDM is the Analysis anchor, not the site staff anch
 
 **What it demands.** A window on one timepoint; a repeat count at times borrowed from another activity; and an assessment that repeats on a schedule only while a condition holds, and stops on an outcome.
 
-**Atlas:** **not yet placed**. To be marked.
-
-**USDM status: OPEN.** **Reading (Dave, 2026-09-28).** (b) is like issue 4 — precise timing on a timepoint. (c) is a mini profile at each main-timeline timepoint it applies to. (d) is a parallel timeline with a condition — the same pattern as a daily diary from informed consent to study end, with different timings: here entry depends on a reaction persisting at 72 h, and exit is its resolution rather than a visit or last dose. Split out of issue 4 on 2026-09-28.
+**Analysis:** (b) is like issue 4 — precise timing on a timepoint. (c) is a mini profile at each main-timeline timepoint it applies to. (d) is a parallel timeline with a condition — the same pattern as a daily diary from informed consent to study end, with different timings: here entry depends on a reaction persisting at 72 h, and exit is its resolution rather than a visit or last dose. Split out of issue 4 on 2026-09-28.
 
 ### Where this leaves USDM
 
-**No issue is finished**, but the shape of the answer is now visible. Six of the seven are
-grounded in posted protocols; issue 7 rests on screenshots of an unposted one. Each carries a proposed reading, and the central one — timing
+Six of the seven issues are
+grounded in posted protocols; issue 7 rests on screenshots of an unposted one. Each carries an analysis, and the central one — timing
 written as notes becoming a **profile** on a secondary timeline — is worked through in a
-handcrafted protocol (NCT06085482), vanilla beside improved. None is yet named against the
-twelve-pattern atlas, which is what turns a reading into a traced verdict.
+handcrafted protocol (NCT06085482), vanilla beside improved.
 
-On the readings, most of the list collapses into a few mechanisms: a **profile** (issues 1, 2,
+On the analysis, most of the list collapses into a few mechanisms: a **profile** (issues 1, 2,
 3 and 7c), **ordering within a timeline** (4, and 7b), a **parallel timeline with a condition**
-(5 and 7d), and the **cohort** axis (6), which goes to the SoA Patterns document. The residue
+(5 and 7d), and the **cohort** axis (6), which is a new SoA pattern. The residue
 most likely to be genuine: the interval with a tolerance on its end (issue 1), synchronising a
 parallel profile whose zero is not a dose (issue 5), and the cohort axis (issue 6).
 
-Next: mark each issue against the atlas, then a closure pass over the SoA of every protocol in
-the set, to confirm the list of issues is complete.
-
 ## References
 
-- *SoA and Footnote Patterns* — the companion report: twelve SoA patterns and twenty-one footnote categories over 169 posted protocols, mapped to eleven USDM mechanisms (A–K).
+- *SoA and Footnote Patterns* — the companion report: twelve SoA patterns and twenty-one footnote categories over 169 posted protocols.
 - Protocols: every protocol cited is a posted protocol document on ClinicalTrials.gov, found at https://clinicaltrials.gov/study/<NCT id>. The full set is listed in Part 2.
 - Screenshots marked *unposted* come from a scoping document supplied with the original question; the studies they show are not on ClinicalTrials.gov.
 

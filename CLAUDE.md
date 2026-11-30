@@ -1,18 +1,18 @@
 # Protocol Phase 0 — Project Guide
 
-Mount `/Users/daveih/Documents/github/protocol_phase_0` first (project rule). Canonical protocol data (PDFs, ctgov.json, registry) lives in the sibling repo `../protocol_corpus`; the SoA-pattern prior art lives in `../protocol_soa_patterns`. Mount those when a task touches them.
+Mount `/Users/daveih/Documents/github/protocol_phase_0` first (project rule). Canonical protocol data (PDFs, ctgov.json, registry) lives in the sibling repo `../protocol_corpus`; the SoA patterns live in `../protocol_soa_patterns` — a working catalogue that changes as we learn, not a fixed reference. Mount those when a task touches them.
 
 ## What this project is
 
-Take one under-represented family of trials — **early-phase experimental medicine**: clin-pharm PK/DDI, PET occupancy, challenge studies, and (since 2026-09-21) **SAD / MAD dose escalation** — find enough real examples from ClinicalTrials.gov (posted protocol PDFs only), and identify the specific issues their Schedules of Activities raise for USDM, relative to the existing 12-pattern atlas in `protocol_soa_patterns`.
+Take one under-represented family of trials — **early-phase experimental medicine**: clin-pharm PK/DDI, PET occupancy, challenge studies, and (since 2026-09-21) **SAD / MAD dose escalation** — find enough real examples from ClinicalTrials.gov (posted protocol PDFs only), and identify the specific issues their Schedules of Activities raise for USDM. Where it finds a SoA shape the patterns in `protocol_soa_patterns` miss, it raises it in the report; changing the patterns is not this project's job.
 
-**The destination, the scope boundary and what counts as done are in `docs/aims.md`. Read it first.**
+**The aim and what counts as done are in `docs/aims.md`; the scope boundary is in `docs/phase0_definition_and_terms.md`. Read both first.**
 
 ## Session protocol — run every session, on any machine
 
 Project state is kept in these committed files **under `docs/`** so it travels with the repo:
 
-- **`docs/aims.md`** — where the project is going: the destination, what is in and out of scope, what counts as done, the standing boundaries. **Rate of change: yearly. Nothing dated belongs in it.** Change it only when the destination changes.
+- **`docs/aims.md`** — what the project is for and when it is finished. A few lines. **Rate of change: yearly. Nothing dated belongs in it.** Change it only when the destination changes.
 - **`docs/next_steps.md`** — the current plan. The single source of truth for "what now". **Rewritten whole, never appended to** — stacking plans is what made it unreadable by 2026-07.
 - **`docs/lessons_learned.md`** — decisions and knowledge we don't want to lose. Append when a decision is made or a fact is established; annotate a reversed decision in place rather than deleting it. Only remove an entry if it turns out wrong.
 - **`docs/phase0_definition_and_terms.md`** — what these studies are, the terminology, and the seven SoA representation issues the project exists to answer. Background plus the issue inventory; changes when an issue is added, killed or promoted.
@@ -32,7 +32,8 @@ list is a second thing to keep in step, and it had already drifted once.
 
 ## Standing rules
 
-- **No USDM claim without a trace, and the trace is against the SoA pattern atlas** — `protocol_soa_patterns/docs/reports/soa_patterns.html`, its twelve patterns, twenty-one footnote categories and eleven USDM mechanisms (A–K). Name the pattern and the mechanism, or mark it a guess in the text. Not DDF-RA. See `docs/aims.md` § Standing boundaries.
+- **No USDM claim without its reasoning.** Every statement about what USDM can or cannot carry is reasoned in the issue's analysis, or marked a guess in the text. The SoA patterns are context, not a standard to trace against — they change as we learn.
+- **The report stands alone.** No bare pattern ids or references a reader needs another document open to follow.
 - **Read the protocol, not the summary table.** The descriptor tables in `docs/project_protocols.md` are a reading aid, not evidence.
 - **This project never writes to `protocol_corpus`.** Corpus defects become rows in `protocol_corpus/docs/issues.md`, not local fixes. What changed there since 2026-07 is recorded in `docs/lessons_learned.md`.
 - **Analyse, suggest, ask.** No change without approval. Never run git write operations.
@@ -69,7 +70,7 @@ Single deliverable: `docs/report/early_phase_soas.md` → themed self-contained
 python3 scripts/build_report.py
 ```
 
-- **`docs/report_source.yaml`** — the report's prose, evidence, atlas boxes and USDM verdicts.
+- **`docs/report_source.yaml`** — the report's prose, evidence and each issue's analysis.
   Edit here. The protocol set is *not* in it: that is read from `docs/project_protocols.md`, so
   the set exists once.
 - **`scripts/build_report.py`** — assembles the markdown, then chains to `report_theme/build.py`
@@ -80,19 +81,15 @@ python3 scripts/build_report.py
   `pip install -r requirements.txt`. If the HTML step fails, this is almost always why; the
   markdown will already have been written.
 
-**The build enforces `docs/aims.md`.** It exists because the hand-typed report drifted: the
+**What the build enforces.** It exists because the hand-typed report drifted: the
 protocol count said 26 while the list said 27, the same footnote was quoted two ways in two
 files, and issues were marked "traced" citing no rule id.
 
-- `trace.status: traced` with no `trace.refs` **fails the build**. The aims file defines traced
-  as named against the SoA pattern atlas — the pattern, and the USDM mechanism (A–K) it gives;
-  a verdict without one is an assertion.
+- An issue with no `analysis`, or an empty one, **fails the build**.
 - Evidence marked `verified: false` prints an **Unverified** callout in the report itself. A
   provenance warning buried in an internal document warns nobody.
-- An issue naming no atlas pattern or footnote category counts as not placed and prints as an open gap.
 - Citing a protocol that is not in the chosen set fails the build.
-- Every count — protocol total, unmapped, untraced — is computed, never
-  typed.
+- Every count — protocol total, grounded — is computed, never typed.
 - **Figures** are PNG/JPEG crops in `docs/report/figures/`, attached to evidence entries (or
   `part3_figures`) in `report_source.yaml` as `{file, source, caption}`. The build embeds each as
   a data URI so the HTML stays self-contained — which also makes the generated markdown large.

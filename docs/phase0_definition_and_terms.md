@@ -27,12 +27,11 @@ The starting point is `sources/EMP Study.docx` — Dave's notes plus real SoA sc
 > onboarded — see `lessons_learned.md`.
 
 **The quotations live in one place: `docs/report_source.yaml`.** This file names each issue and
-its reading; it does not repeat the evidence, because two copies of a quotation drift.
+its analysis; it does not repeat the evidence, because two copies of a quotation drift.
 
 These SoAs are not exotic science — mostly ordinary clin-pharm PK/DDI and ascending-dose
 tables — but the *cells* carry timing structure that a plain activity×timepoint grid can't
-hold. Seven issues. The **reading** under each is Dave's proposed modelling (2026-09-28); none is
-yet named against the atlas. The worked example for several of them is NCT06085482, whose
+hold. Seven issues. Each carries an analysis of how USDM would carry it. The worked example for several of them is NCT06085482, whose
 handcrafted USDM exists as a **vanilla** copy (timing left in footnote conditions) and an
 **improved** copy (`_I`, timing moved into a separate *Dose and Monitor* profile timeline).
 
@@ -44,7 +43,7 @@ collection over 0–12 h, 12–24 h, 24–36 h across the day columns, with a to
 interval's *end* (NCT04014361). The scoping document showed bins that also start *before*
 dosing; no posted protocol in the set shows that yet.
 
-*Reading:* a **profile** — a secondary timeline launched from an activity on the main timeline,
+*Analysis:* a **profile** — a secondary timeline launched from an activity on the main timeline,
 running in parallel with it (as in NCT06085482 `_I`). Open: an interval (start → end, tolerance
 on the end) inside a profile of points; a second anchor inside one profile (the IV dose at 6 h).
 
@@ -55,7 +54,7 @@ PK timed in running hours from the dose, past 24, with the calendar day in paren
 (`… 120 (D26), 168 (D28), 240 (D31)`). The primary coordinate is elapsed time from dosing; the
 "(Dn)" is a rendering. Dave's note: it must accept `24:00 hr, 36:00 hr, 48:00 hr, 72:00 hr …`.
 
-*Reading:* the **same as issue 1** — the running hours are the profile's timings. Specific here:
+*Analysis:* the **same as issue 1** — the running hours are the profile's timings. Specific here:
 the profile launched once per crossover period, restarting its clock.
 
 ### 3. "P" — a predose anchor in individual cells
@@ -67,7 +66,7 @@ often not stated (NCT06085482: "P = predose (oral)", nothing more). Where it is 
 can be a small profile of its own (NCT02759107: predose ECGs "in triplicates every 15 minutes for
 1 hour"). A further anchor: later days "at a time matched to predose".
 
-*Reading:* P is the profile's first timepoint; its timing before the dose should be specified
+*Analysis:* P is the profile's first timepoint; its timing before the dose should be specified
 exactly — five minutes, or several hours — and where the protocol is silent the value is a
 modelling choice, recorded as one.
 
@@ -78,7 +77,7 @@ ECG, then vital signs, then blood samples (NCT05469126, NCT04014361). Its loose 
 activity relative to another without a gap — vitals and ECGs "before, but as close as possible
 to, the PK sample times" (NCT02759107).
 
-*Reading:* **logic within a timeline** — a single visit becomes several timepoints, and the
+*Analysis:* **logic within a timeline** — a single visit becomes several timepoints, and the
 timepoints order the activities. A common pattern; sometimes the gap is timed ("ECG 30 minutes
 before vital signs"). NCT06085482 `_I` does not do this yet — its ordering note is still a
 condition.
@@ -90,7 +89,7 @@ across the dose (NCT05469126); ambulatory BP from a 24-hour baseline on Day -1 a
 approximately 2 hours prior to dosing" on dosing days (NCT04014361). This is the pre-dose-start
 angle of the already-settled continuous-monitoring case (`lessons_learned.md`).
 
-*Reading:* a **parallel profile running in combination with the main timeline**; the issue is
+*Analysis:* a **parallel profile running in combination with the main timeline**; the issue is
 **synchronisation** between them. NCT06085482 `_I` ties each profile timepoint to its main-
 timeline encounter. Open: a profile whose zero is a clock time on a baseline day, not a dose.
 
@@ -105,8 +104,9 @@ on the safety review of cohort *n*), and **MAD repeat-dosing days**. NCT04014361
 interleaves two cohorts across three periods, doses alternating between them, with "Safety
 review completed after each dose level prior to escalation".
 
-*Reading:* **needs thinking** — to be added to the SoA Patterns document (`protocol_soa_patterns`)
-as a pattern in its own right. `multi_track` is the nearest existing pattern (1.0% of that scan).
+*Analysis:* **a new SoA pattern** — one schedule, run once per cohort, with an escalation gate
+between cohorts. The nearest existing pattern is parallel arms running different schedules (here
+the schedule is the same each time), the rarest in that scan (1.0%).
 
 ### 7. Footnote-encoded windows, repeat counts and conditional repeats
 
@@ -116,7 +116,7 @@ time"; (c) a repeat count on borrowed times — "in triplicate at predose and 12
 PK collection timing"; (d) a conditional repeat — injection-site assessment "repeated daily
 until resolution" if reactions persist at 72 hours.
 
-*Reading:* (b) like issue 4, precise timing on a timepoint; (c) a **mini profile** at each
+*Analysis:* (b) like issue 4, precise timing on a timepoint; (c) a **mini profile** at each
 main-timeline timepoint it applies to; (d) a **parallel timeline with a condition** — the same
 pattern as a daily diary from informed consent to study end, with different timings: entry
 depends on the 72-hour finding, exit is resolution.
@@ -124,10 +124,11 @@ depends on the 72-hour finding, exit is resolution.
 ### Why these are the target
 
 Each is a demand on how the SoA *model* stores timing and repetition, not on the science. They are exactly
-the cases the general 12-pattern atlas (`protocol_soa_patterns`) is thin on, because that
+the cases the general SoA patterns (`protocol_soa_patterns`) are thin on, because that
 scan is light on short, dosing-anchored, footnote-heavy early-phase tables. Whether USDM
-carries each cleanly is assessed in the report (`docs/report/early_phase_soas.md`) — traced
-against the SoA pattern atlas, not asserted.
+carries each cleanly is analysed in the report (`docs/report/early_phase_soas.md`), with the
+reasoning shown, not asserted. Where an issue shows a shape the patterns miss or get wrong,
+the patterns change.
 
 ---
 
@@ -139,10 +140,17 @@ A **Phase 0 / exploratory study** gives a *sub-therapeutic* exposure under a red
 preclinical package, purely to gather early PK, PD, mechanistic or imaging data — not to
 assess safety/tolerability or efficacy, and not for therapeutic benefit. In practice the
 corpus for this project is broader than strict Phase 0: it is **early-phase experimental
-medicine** — short, small-population, intensively-sampled, dosing-anchored studies,
+medicine** — intensively-sampled, dosing-anchored studies,
 including the conventional Phase 1 clin-pharm PK/DDI studies (the four Lilly/Loxo protocols)
 whose SoAs raise the issues above, and — since 2026-09-21 — **first-in-human dose-escalation
 studies (SAD and MAD)**.
+
+**The boundary is SoA shape.** The schedule is anchored on an intervention and timed from it
+in hours, not on a calendar of visits. Size and duration decide nothing — the set holds
+studies in the tens and the hundreds, running a day or running weeks. A schedule reading
+"Week 4, Week 8, Week 12" is out however small the study; "predose, 0.5 h, 1 h, 24 h" is in
+however large. Three mass-balance studies are kept despite the exclusion below, for their
+table structure: NCT04234672, NCT03907540 and NCT04965389.
 
 #### SAD and MAD
 

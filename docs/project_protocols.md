@@ -4,7 +4,7 @@ The protocols we used for the analysis. Two lists: chosen and rejected. If a pro
 isn't here, it wasn't considered. Sponsor/indication from `protocol_corpus/registry.yaml`;
 descriptors from the read (see `lessons_learned.md` for the SoA-shape findings).
 
-Scope boundary: `docs/aims.md`. A rejected protocol stays in `protocol_corpus`; rejection is
+Scope boundary: `docs/phase0_definition_and_terms.md`. A rejected protocol stays in `protocol_corpus`; rejection is
 this project's judgement about the analysis, never a statement about the corpus.
 
 ## Chosen — 38
